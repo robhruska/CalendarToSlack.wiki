@@ -9,14 +9,14 @@ CalendarToSlack looks at our Outlook calendar and updates your Slack presence to
 
 ### Calendar Event Statuses
 
-When you create an Outlook event, its default status is "Busy". However, you can also set statuses like "Out of Office" or "Working Elsewhere:
+When you create an Outlook event, its default status is "Busy". You can set more specific statuses like "Out of Office" or "Working Elsewhere:
 
 ![image](https://cloud.githubusercontent.com/assets/1224017/11919746/aba09fa6-a720-11e5-8d84-1d2ab0b964ce.png)
 
-CalendarToSlack uses the event status to control your Slack presence.
+CalendarToSlack uses these event status to control your Slack presence.
 
 - "Out of Office" and "Busy" events mark you "Away" in slack.
-- "Free", "Working Elsewhere", and "Tentative" don't mark you "Away", but will still use 
+- "Free", "Working Elsewhere", and "Tentative" don't mark you "Away", but will still use [custom away messages](#custom-away-messages).
 
 ### Custom Away Messages
 
