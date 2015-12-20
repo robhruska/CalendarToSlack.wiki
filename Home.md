@@ -1,11 +1,11 @@
 ### The Basics
 
-CalendarToSlack looks at our Outlook calendar and updates your Slack presence to *Away* whenever you have an event. An away message specific to the calendar event is shown next to your Slack name. The away message is controllable via a custom filter (see [Custom Away Messages](#custom-away-messages)).
+CalendarToSlack looks at our Outlook calendar and updates your Slack presence to *Away* whenever you have an event. A custom message specific to the calendar event is shown next to your Slack name. The custom message is controllable via a custom filter (see [Custom Messages](#custom-messages)).
 
 ![image](https://cloud.githubusercontent.com/assets/1224017/11919799/a297140c-a721-11e5-8df5-cc96bc3e9af5.png)
 
 - **Presence** - Slack's presence, *Away* or *Auto*. *Away* is displayed as gray and italicized.
-- **Away Message** - The away message set by CalendarToSlack, e.g. `| Meeting`.
+- **Custom Message** - The custom message set by CalendarToSlack, e.g. `| Meeting`.
 
 ### Calendar Event Statuses
 
@@ -16,17 +16,17 @@ When you create an Outlook event, its default status is "Busy". You can set more
 CalendarToSlack uses these event status to control your Slack presence.
 
 - "Out of Office" and "Busy" events mark you *Away* in slack.
-- "Free", "Working Elsewhere", and "Tentative" don't mark you *Away*, but will still use [custom away messages](#custom-away-messages).
+- "Free", "Working Elsewhere", and "Tentative" don't mark you *Away*, but will still use whitelisted [custom messages](#custom-messages).
 
 ### Custom Messages
 
-CalendarToSlack uses the calendar event's status (e.g. "Busy" or "Tentative") and subject (e.g. "Rob's Awesome Meeting") to set a custom away message as part of your Slack last name. The default away messages are `Away` for "Busy" calendar events and `OOO` for "Out of Office" events.
+CalendarToSlack uses the calendar event's status (e.g. "Busy" or "Tentative") and subject (e.g. "Rob's Awesome Meeting") to set a custom message as part of your Slack last name. The default custom messages are `Away` for "Busy" calendar events and `OOO` for "Out of Office" events.
 
 **Whitelist**
 
-You can configure a whitelist to set more specific away messages based on the event's subject. If the subject matches (case insensitive) a token in the whitelist, the token from the whitelist will be used as the away message.
+You can configure a whitelist to set more specific custom messages based on the event's subject. If the subject matches (case insensitive) a token in the whitelist, the token from the whitelist will be used as the custom message.
 
-*Example:* If the whitelist contains the tokens `Meeting` and `Lunch`, and an event occurs with the subject "Rob's Awesome Meeting", the away message will be `Meeting` (and not `Rob's Awesome Meeting`).
+*Example:* If the whitelist contains the tokens `Meeting` and `Lunch`, and an event occurs with the subject "Rob's Awesome Meeting", the custom message will be `Meeting` (and not `Rob's Awesome Meeting`).
 
 The default whitelist contains: `OOO` `Lunch` `1:1` `Working From Home>WFH` `Meeting`
 
