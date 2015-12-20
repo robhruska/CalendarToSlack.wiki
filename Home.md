@@ -18,16 +18,37 @@ CalendarToSlack uses these event status to control your Slack presence.
 - "Out of Office" and "Busy" events mark you *Away* in slack.
 - "Free", "Working Elsewhere", and "Tentative" don't mark you *Away*, but will still use [custom away messages](#custom-away-messages).
 
-### Custom Away Messages
+### Custom Messages
 
 CalendarToSlack uses the calendar event's status (e.g. "Busy" or "Tentative") and subject (e.g. "Rob's Awesome Meeting") to set a custom away message as part of your Slack last name. The default away messages are `Away` for "Busy" calendar events and `OOO` for "Out of Office" events.
+
+**Whitelist**
 
 You can configure a **whitelist** to set more specific away messages based on the event's subject. If the subject matches (case insensitive) a token in the whitelist, the token from the whitelist will be used as the away message.
 
 **Example:** If the whitelist contains the tokens `Meeting` and `Lunch`, and an event occurs with the subject "Rob's Awesome Meeting", the away message will be `Meeting` (and not `Rob's Awesome Meeting`).
 
-Away messages are also used with "Free", "Working Elsewhere", and "Tentative" events. For these, if a token in the whitelist matches the event subject (e.g. `Lunch`), it'll be used for the away message even though your Slack presence will remain *Active* (green). For these default-*Active* calendar events, if no whitelist match is found, no away message will be set.
+The default whitelist contains: `OOO` `Lunch` `1:1` `Working From Home>WFH` `Meeting`
+
+**Active messages**
+
+Custom messages are also used with "Free", "Working Elsewhere", and "Tentative" events. For these, if a token in the whitelist matches the event subject (e.g. `Lunch`), it'll be used for the custom message and your Slack presence will remain *Active* (green). For these default-*Active* calendar events, if no whitelist match is found, no custom message will be set.
+
+Useful suggestions:
+- Create a "Tentative" event every day called "Lunch" for `| Lunch` as a custom message. Add `Lunch` to your whitelist.
+- If working in Boston for a week, create a week-long "Working Elsewhere" event called "Boston" for an *Active* `| Boston` message. Add `Boston` to your whitelist.
+
+**Mapping**
+
+A whitelist value with a right chevron character `>` will map a token (on the left) to a message (on the right). Examples:
+
+- `Working From Home>WFH` will match an event subject containing "Working From Home" and display `WFH` as the custom message.
+- `Weekly>1:1` will match an event subject containing "Weekly" and display `1:1` as the custom message.
 
 ### The `/back` Slash Command
+
+**TODO**
+
+### Overlapping Events
 
 **TODO**
