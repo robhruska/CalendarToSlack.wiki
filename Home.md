@@ -5,7 +5,7 @@ CalendarToSlack looks at our Outlook calendar and updates your Slack presence to
 ![image](https://cloud.githubusercontent.com/assets/1224017/11919799/a297140c-a721-11e5-8df5-cc96bc3e9af5.png)
 
 - **Presence** - Slack's presence, *Away* or *Auto*. *Away* is displayed as gray and italicized.
-- **Away Message** - The away message set by CalendarToSlack, e.g. `| Meeting`. This is done by appending the message to your last name.
+- **Away Message** - The away message set by CalendarToSlack, e.g. `| Meeting`.
 
 ### Calendar Event Statuses
 
@@ -20,7 +20,13 @@ CalendarToSlack uses these event status to control your Slack presence.
 
 ### Custom Away Messages
 
-**TODO**
+CalendarToSlack uses the calendar event's status and subject to set a custom away message as part of your Slack last name. The default away messages are `Away` for "Busy" calendar events and `OOO` for "Out of Office" events.
+
+You can configure a **whitelist** to set more specific away messages based on the event's subject. If the subject matches (case insensitive) a token in the whitelist, the token from the whitelist will be used as the away message.
+
+For example, if the whitelist contains the tokens `Meeting` and `Lunch`, and an event occurs with the subject "Rob's Awesome Meeting", the away message will be `Meeting` (and not `Rob's Awesome Meeting`).
+
+Away messages are also used with "Free", "Working Elsewhere", and "Tentative" events. For these, if a token in the whitelist matches the event subject (e.g. `Lunch`), it'll be used for the away message even though your Slack presence will remain *Active* (green). For these default-*Active* calendar events, if no whitelist match is found, no away message will be set.
 
 ### The `/back` Slash Command
 
