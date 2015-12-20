@@ -1,6 +1,6 @@
 ### The Basics
 
-CalendarToSlack looks at our Outlook calendar and updates your Slack presence to "Away" whenever you have an event. An away message specific to the calendar event is shown next to your Slack name. The away message is controllable via a custom filter ([see below](#custom-away-messages)).
+CalendarToSlack looks at our Outlook calendar and updates your Slack presence to "Away" whenever you have an event. An away message specific to the calendar event is shown next to your Slack name. The away message is controllable via a custom filter (see [Custom Away Messages](#custom-away-messages)).
 
 ![image](https://cloud.githubusercontent.com/assets/1224017/11919799/a297140c-a721-11e5-8df5-cc96bc3e9af5.png)
 
