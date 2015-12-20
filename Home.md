@@ -48,8 +48,12 @@ A whitelist token with a right chevron character `>` will map a token (on the le
 
 ### The `/back` Slash Command
 
-**TODO**
+If you get back from a meeting early, you can use the `/back` slash command in any Slack channel to remove your *Away* presence and custom message. This is effectively telling CalendarToSlack to ignore the event it marked you *Away* for originally.
+
+`/back` will *not* affect "Free", "Out of Office", or "Working Elsewhere" events. The assumption is that these (particularly the latter two) are more overarching events that you don't typically "get back early" from. Feedback on this assumption is welcome if it's not the desired behavior.
+
+It make take a few seconds (5-10) for `/back` to complete and change your status. Be patient. :smile: 
 
 ### Overlapping Events
 
-**TODO**
+The "busiest" event at any given time will be used to control Slack presence and the custom message. "Busiest" is determined by the event status and probably works the way you'd expect it to. "Out of Office" is the busiest, "Free" is the least busy.
