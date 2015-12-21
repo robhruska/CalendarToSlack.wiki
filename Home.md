@@ -76,6 +76,11 @@ The `add` and `remove` actions take multiple whitelist tokens. Example:
 
     Adds `Lunch` and `Meeting` to your whitelist.
 
+**Limitations/Quirks**
+
+- Does not currently support tokens with spaces (since space is a delimiter for multiple add/remove).
+- Is case-sensitive, so `Lunch` and `lunch` can both be added to the whitelist independently, which may result in indeterminate behavior when selecting a token to use for your custom message.
+
 ### Overlapping Events
 
 The "busiest" event at any given time will be used to control Slack presence and the custom message. "Busiest" is determined by the event status and probably works the way you'd expect it to. "Out of Office" is the busiest, "Free" is the least busy.
