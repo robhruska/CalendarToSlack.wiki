@@ -56,7 +56,7 @@ It make take a few seconds (5-10) for `/back` to complete and change your status
 
 ### The `/c2s-whitelist` Slash Command
 
-You can view and change your Custom Message whitelist using this command. Examples:
+You can view and change your Custom Message whitelist using this command. All actions will echo responses into your `@slackbot`. Examples:
 
 - `/c2s-whitelist` or `/c2s-whitelist show`
 
