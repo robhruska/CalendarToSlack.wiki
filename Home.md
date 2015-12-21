@@ -54,6 +54,28 @@ If you get back from a meeting early, you can use the `/back` slash command in a
 
 It make take a few seconds (5-10) for `/back` to complete and change your status. Be patient. :smile: 
 
+### The `/c2s-whitelist` Slash Command
+
+You can view and change your Custom Message whitelist using this command. Examples:
+
+- `/c2s-whitelist` or `/c2s-whitelist show`
+
+    Sends a message to your `@slackbot` with your current whitelist.
+
+- `/c2s-whitelist add Lunch`
+
+    Adds `Lunch` to your whitelist.
+
+- `/c2s-whitelist remove Lunch`
+
+    Removes `Lunch` from your whitelist.
+
+The `add` and `remove` actions take multiple whitelist tokens. Example:
+
+- `/c2s-whitelist add Lunch Meeting`
+
+    Adds `Lunch` and `Meeting` to your whitelist.
+
 ### Overlapping Events
 
 The "busiest" event at any given time will be used to control Slack presence and the custom message. "Busiest" is determined by the event status and probably works the way you'd expect it to. "Out of Office" is the busiest, "Free" is the least busy.
