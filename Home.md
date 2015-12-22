@@ -13,14 +13,16 @@ When you create an Outlook event, its default status is "Busy". You can set more
 
 ![image](https://cloud.githubusercontent.com/assets/1224017/11919746/aba09fa6-a720-11e5-8d84-1d2ab0b964ce.png)
 
-CalendarToSlack uses these event status to control your Slack presence.
+CalendarToSlack uses these event statuses to control your Slack presence.
 
-- "Out of Office" and "Busy" events mark you *Away* in slack.
+- "Out of Office" and "Busy" events mark you *Away* in Slack.
 - "Free", "Working Elsewhere", and "Tentative" don't mark you *Away*, but will still use whitelisted [custom messages](#custom-messages).
 
 ### Custom Messages
 
 CalendarToSlack uses the calendar event's status (e.g. "Busy" or "Tentative") and subject (e.g. "Rob's Awesome Meeting") to set a custom message as part of your Slack last name. The default custom messages are `Away` for "Busy" calendar events and `OOO` for "Out of Office" events.
+
+<sup>**Important** - For custom message support, you need to provide the server administrator with your personal, full-access Slack API token from https://api.slack.com/web. Slack's API doesn't have a "scope" for updating profile information (i.e. your last name). This is a hacky, insecure way of doing things, but works.</sup>
 
 **Whitelist**
 
