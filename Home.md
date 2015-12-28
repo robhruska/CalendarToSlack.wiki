@@ -7,6 +7,8 @@ CalendarToSlack looks at your Outlook calendar and updates your Slack presence t
 
 =====
 
+Contents
+
 - [Calendar Event Statuses](#calendar-event-statuses)
 - [Custom Messages](#custom-messages)
 - [The `/back` Slash Command](#the-back-slash-command)
