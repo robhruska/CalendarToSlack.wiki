@@ -5,9 +5,9 @@ CalendarToSlack looks at your Outlook calendar and updates your Slack presence t
 - **Presence** - Slack's presence, *Away* or *Auto*. *Away* is displayed as gray and italicized.
 - **Custom Message** - The custom message set by CalendarToSlack, e.g. `| Meeting`.
 
-=====
+***
 
-Contents
+**Contents**
 
 - [Calendar Event Statuses](#calendar-event-statuses)
 - [Custom Messages](#custom-messages)
