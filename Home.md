@@ -1,5 +1,3 @@
-### The Basics
-
 CalendarToSlack looks at your Outlook calendar and updates your Slack presence to *Away* whenever you have an event. A custom message specific to the calendar event is shown next to your Slack name. The custom message is controllable via a configurable whitelist (see [Custom Messages](#custom-messages)).
 
 ![image](https://cloud.githubusercontent.com/assets/1224017/11919799/a297140c-a721-11e5-8df5-cc96bc3e9af5.png)
@@ -9,13 +7,11 @@ CalendarToSlack looks at your Outlook calendar and updates your Slack presence t
 
 =====
 
-**Table of Contents**
-
-- Calendar Event Statuses
-- Custom Messages
-- The `/back` Slash Command
-- The `/c2s-whitelist` Slash Command
-- Overlapping Events
+- [Calendar Event Statuses](#calendar-event-statuses)
+- [Custom Messages](#custom-messages)
+- [The `/back` Slash Command](#the-back-slash-command)
+- [The `/c2s-whitelist` Slash Command](#the-c2s-whitelist-slash-command)
+- [Overlapping Events](#overlapping-events)
 
 ### Calendar Event Statuses
 
