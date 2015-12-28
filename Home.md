@@ -15,7 +15,7 @@ CalendarToSlack looks at your Outlook calendar and updates your Slack presence t
 - [The `/c2s-whitelist` Slash Command](#the-c2s-whitelist-slash-command)
 - [Overlapping Events](#overlapping-events)
 
-----
+====
 
 ### Calendar Event Statuses
 
