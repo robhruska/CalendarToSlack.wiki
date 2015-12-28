@@ -9,7 +9,7 @@ CalendarToSlack looks at your Outlook calendar and updates your Slack presence t
 
 ### Calendar Event Statuses
 
-When you create an Outlook event, its default status is "Busy". You can set more specific statuses like "Out of Office" or "Working Elsewhere:
+When you create an Outlook event its default status is "Busy". You can set more specific statuses like "Out of Office" or "Working Elsewhere":
 
 ![image](https://cloud.githubusercontent.com/assets/1224017/11919746/aba09fa6-a720-11e5-8d84-1d2ab0b964ce.png)
 
