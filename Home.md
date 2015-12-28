@@ -17,8 +17,6 @@ CalendarToSlack looks at your Outlook calendar and updates your Slack presence t
 - The `/c2s-whitelist` Slash Command
 - Overlapping Events
 
-=====
-
 ### Calendar Event Statuses
 
 When you create an Outlook event its default status is "Busy". You can set more specific statuses like "Out of Office" or "Working Elsewhere":
