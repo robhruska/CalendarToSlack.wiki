@@ -9,7 +9,7 @@ CalendarToSlack looks at your Outlook calendar and updates your Slack presence t
 
 =====
 
-### Table of Contents
+**Table of Contents**
 
 - Calendar Event Statuses
 - Custom Messages
