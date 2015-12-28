@@ -7,13 +7,15 @@ CalendarToSlack looks at your Outlook calendar and updates your Slack presence t
 
 ***
 
-**Contents**
+### Contents
 
 - [Calendar Event Statuses](#calendar-event-statuses)
 - [Custom Messages](#custom-messages)
 - [The `/back` Slash Command](#the-back-slash-command)
 - [The `/c2s-whitelist` Slash Command](#the-c2s-whitelist-slash-command)
 - [Overlapping Events](#overlapping-events)
+
+----
 
 ### Calendar Event Statuses
 
