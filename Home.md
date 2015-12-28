@@ -28,6 +28,8 @@ CalendarToSlack uses these event statuses to control your Slack presence.
 - "Out of Office" and "Busy" events mark you *Away* in Slack.
 - "Free", "Working Elsewhere", and "Tentative" don't mark you *Away*, but will still use whitelisted [custom messages](#custom-messages).
 
+====
+
 ### Custom Messages
 
 CalendarToSlack uses the calendar event's status (e.g. "Busy" or "Tentative") and subject (e.g. "Rob's Awesome Meeting") to set a custom message as part of your Slack last name. The default custom messages are `Away` for "Busy" calendar events and `OOO` for "Out of Office" events.
@@ -58,6 +60,8 @@ A whitelist token with a right chevron character `>` will map a token (on the le
 - `Working From Home>WFH` will match an event subject containing "Working From Home" and display `WFH` as the custom message.
 - `Weekly>1:1` will match an event subject containing "Weekly" and display `1:1` as the custom message.
 
+====
+
 ### The `/back` Slash Command
 
 If you get back from a meeting early, you can use the `/back` slash command in any Slack channel to remove your *Away* presence and custom message. This is effectively telling CalendarToSlack to ignore the event it marked you *Away* for originally.
@@ -65,6 +69,8 @@ If you get back from a meeting early, you can use the `/back` slash command in a
 `/back` will *not* affect "Free", "Out of Office", or "Working Elsewhere" events. The assumption is that these (particularly the latter two) are more overarching events that you don't typically "get back early" from. Feedback on this assumption is welcome if it's not the desired behavior.
 
 It make take a few seconds (5-10) for `/back` to complete and change your status. Be patient. :smile: 
+
+====
 
 ### The `/c2s-whitelist` Slash Command
 
@@ -92,6 +98,8 @@ The `add` and `remove` actions take multiple whitelist tokens. Example:
 
 - Does not currently support tokens with spaces (since space is a delimiter for multiple add/remove).
 - Is case-sensitive, so `Lunch` and `lunch` can both be added to the whitelist independently, which may result in indeterminate behavior when selecting a token to use for your custom message.
+
+====
 
 ### Overlapping Events
 
