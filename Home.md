@@ -1,18 +1,18 @@
-CalendarToSlack looks at your Outlook calendar and updates your Slack presence to *Away* whenever you have an event. A custom message specific to the calendar event is shown next to your Slack name. The custom message is controllable via a configurable whitelist (see [Custom Messages](#custom-messages)).
+CalendarToSlack looks at your Outlook calendar and updates your Slack presence to *Away* whenever you have an event. A custom status specific to the calendar event is shown next to your Slack name. The custom status is controllable via a configurable whitelist (see [Custom Messages](#custom-messages)).
 
 ![image](https://cloud.githubusercontent.com/assets/1224017/11919799/a297140c-a721-11e5-8df5-cc96bc3e9af5.png)
 
 Changes your:
 
 - **Presence** - Slack's presence, *Away* or *Auto*. *Away* is displayed as gray and italicized.
-- **Custom Message** - The custom message set by CalendarToSlack, e.g. `| Meeting`.
+- **Custom Status** - The custom status set by CalendarToSlack, e.g. `:spiral_calendar_pad: Meeting`.
 
 ***
 
 ### Contents
 
 - [Calendar Event Statuses](#calendar-event-statuses)
-- [Custom Messages](#custom-messages)
+- [Custom Statuses](#custom-statuses)
 - [The `/back` Slash Command](#the-back-slash-command)
 - [The `/c2s-whitelist` Slash Command](#the-c2s-whitelist-slash-command)
 - [Overlapping Events](#overlapping-events)
@@ -32,19 +32,28 @@ CalendarToSlack uses these event statuses to control your Slack presence.
 
 ====
 
-### Custom Messages
+### Custom Statuses
 
-CalendarToSlack uses the calendar event's status (e.g. "Busy" or "Tentative") and subject (e.g. "Rob's Awesome Meeting") to set a custom message as part of your Slack last name. The default custom messages are `Away` for "Busy" calendar events and `OOO` for "Out of Office" events.
+CalendarToSlack uses the calendar event's status (e.g. "Busy" or "Tentative") and subject (e.g. "Rob's Awesome Meeting") to set a custom status for your Slack profile. The default custom status text is `Away` for "Busy" calendar events and `OOO` for "Out of Office" events. It will also set an emoji for your status; the defaults are `:spiral_calendar_pad:` for "Busy" events and `:palm_tree:` for "Out of Office" events.
 
 <sup>**Important** - For custom message support, you need to provide the server administrator with your personal, full-access Slack API token from https://api.slack.com/web. Slack's API doesn't have a "scope" for updating profile information (i.e. your last name). This is a hacky, insecure way of doing things, but works.</sup>
 
 **Whitelist**
 
-You can configure a whitelist to set more specific custom messages based on the event's subject. If the subject matches (case insensitive) a token in the whitelist, the token from the whitelist will be used as the custom message.
+You can configure a whitelist to set more specific custom statuses based on the event's subject. If the subject matches (case insensitive) a token in the whitelist, the token from the whitelist will be used as the custom status.
 
-*Example:* If the whitelist contains the tokens `Meeting` and `Lunch`, and an event occurs with the subject "Rob's Awesome Meeting", the custom message will be `Meeting` (and not `Rob's Awesome Meeting`).
+*Example:* If the whitelist contains the tokens `Meeting` and `Lunch`, and an event occurs with the subject "Rob's Awesome Meeting", the custom status will be `Meeting` (and not `Rob's Awesome Meeting`).
 
 The default whitelist contains: `OOO` `Lunch` `1:1` `Working From Home>WFH` `Meeting`
+
+**Specifying Status Emoji**
+
+You can also specify an emoji to be used as the status emoji for any entry in your whitelist. To do this, use a `;` separator between the desired status text and status emoji, e.g. `WFH;:house:`.
+
+*Useful suggestions:*
+
+- Add a custom status emoji for your visits to another office, like `Omaha;:omaha:`.
+- Add a custom status emoji for when you work at home, like `WFH;:house:`.
 
 **Active messages**
 
@@ -61,6 +70,7 @@ A whitelist token with a right chevron character `>` will map a token (on the le
 
 - `Working From Home>WFH` will match an event subject containing "Working From Home" and display `WFH` as the custom message.
 - `Weekly>1:1` will match an event subject containing "Weekly" and display `1:1` as the custom message.
+- `Flight>Traveling;:airplane:` will match an event subject containing "Flight" and display `Traveling` as the custom status text with an airplane as the emoji.
 
 ====
 
@@ -99,7 +109,7 @@ The `add` and `remove` actions take multiple whitelist tokens. Example:
 **Limitations/Quirks**
 
 - Does not currently support tokens with spaces (since space is a delimiter for multiple add/remove).
-- Is case-sensitive, so `Lunch` and `lunch` can both be added to the whitelist independently, which may result in indeterminate behavior when selecting a token to use for your custom message.
+- Is case-sensitive, so `Lunch` and `lunch` can both be added to the whitelist independently, which may result in indeterminate behavior when selecting a token to use for your custom status.
 
 ====
 
