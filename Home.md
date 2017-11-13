@@ -88,27 +88,16 @@ It make take a few seconds (5-10) for `/back` to complete and change your status
 
 You can view and change your Custom Message whitelist using this command. All actions will echo responses into your `@slackbot`. Examples:
 
-- `/c2s-whitelist` or `/c2s-whitelist show`
-
-    Sends a message to your `@slackbot` with your current whitelist.
-
-- `/c2s-whitelist add Lunch`
-
-    Adds `Lunch` to your whitelist.
-
-- `/c2s-whitelist remove Lunch`
-
-    Removes `Lunch` from your whitelist.
-
-The `add` and `remove` actions take multiple whitelist tokens. Example:
-
-- `/c2s-whitelist add Lunch Meeting`
-
-    Adds `Lunch` and `Meeting` to your whitelist.
+```
+/c2s-whitelist set "Working From Home"
+/c2s-whitelist set "Working From Home" :home:
+/c2s-whitelist set "Working From Home" "WFH"
+/c2s-whitelist set "Working From Home" "WFH" :home:
+/c2s-whitelist remove "Working From Home"
+```
 
 **Limitations/Quirks**
 
-- Does not currently support tokens with spaces (since space is a delimiter for multiple add/remove).
 - Is case-sensitive, so `Lunch` and `lunch` can both be added to the whitelist independently, which may result in indeterminate behavior when selecting a token to use for your custom status.
 
 ====
