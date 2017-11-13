@@ -17,7 +17,7 @@ Changes your:
 - [The `/c2s-whitelist` Slash Command](#the-c2s-whitelist-slash-command)
 - [Overlapping Events](#overlapping-events)
 
-====
+***
 
 ### Calendar Event Statuses
 
@@ -30,7 +30,7 @@ CalendarToSlack uses these event statuses to control your Slack presence.
 - "Out of Office" and "Busy" events mark you *Away* in Slack.
 - "Free", "Working Elsewhere", and "Tentative" don't mark you *Away*, but will still use whitelisted [custom messages](#custom-messages).
 
-====
+***
 
 ### Custom Statuses
 
@@ -72,7 +72,7 @@ A whitelist token with a right chevron character `>` will map a token (on the le
 - `Weekly>1:1` will match an event subject containing "Weekly" and display `1:1` as the custom message.
 - `Flight>Traveling;:airplane:` will match an event subject containing "Flight" and display `Traveling` as the custom status text with an airplane as the emoji.
 
-====
+***
 
 ### The `/back` Slash Command
 
@@ -82,7 +82,7 @@ If you get back from a meeting early, you can use the `/back` slash command in a
 
 It make take a few seconds (5-10) for `/back` to complete and change your status. Be patient. :smile: 
 
-====
+***
 
 ### The `/c2s-whitelist` Slash Command
 
@@ -100,7 +100,7 @@ You can view and change your Custom Message whitelist using this command. All ac
 
 - Is case-sensitive, so `Lunch` and `lunch` can both be added to the whitelist independently, which may result in indeterminate behavior when selecting a token to use for your custom status.
 
-====
+***
 
 ### Overlapping Events
 
