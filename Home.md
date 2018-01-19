@@ -77,7 +77,7 @@ It make take a few seconds (5-10) for `/back` to complete and change your status
 
 ### The `/c2s-whitelist` Slash Command
 
-You can view and change your Custom Message whitelist using this command. All actions will echo responses into your `@slackbot`. Examples:
+You can view and change your Custom Message whitelist using this command. All actions will echo responses into your `@slackbot`. To set or remove whitelist entries, use:
 
 ```
 /c2s-whitelist set "Working From Home"
@@ -85,6 +85,13 @@ You can view and change your Custom Message whitelist using this command. All ac
 /c2s-whitelist set "Working From Home" "WFH"
 /c2s-whitelist set "Working From Home" "WFH" :home:
 /c2s-whitelist remove "Working From Home"
+```
+
+You can also use `/c2s-whitelist` to set the default status message / emoji to use when you have no current Outlook events:
+
+```
+/c2s-whitelist set-default "HQ" :hq:
+/c2s-whitelist set-default "LNK" :nebraska:
 ```
 ***
 
