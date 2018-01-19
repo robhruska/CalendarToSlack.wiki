@@ -1,11 +1,4 @@
-CalendarToSlack looks at your Outlook calendar and updates your Slack presence to *Away* whenever you have an event. A custom status specific to the calendar event is shown next to your Slack name. The custom status is controllable via a configurable whitelist (see [Custom Messages](#custom-messages)).
-
-![image](https://cloud.githubusercontent.com/assets/1224017/11919799/a297140c-a721-11e5-8df5-cc96bc3e9af5.png)
-
-Changes your:
-
-- **Presence** - Slack's presence, *Away* or *Auto*. *Away* is displayed as gray and italicized.
-- **Custom Status** - The custom status set by CalendarToSlack, e.g. `:spiral_calendar_pad: Meeting`.
+CalendarToSlack automatically sets your Slack [status and availability](https://get.slack.help/hc/en-us/articles/201864558-Set-your-Slack-status-and-availability) according to events on your Outlook calendar. It updates your Slack availability to *Away* whenever you have an event, and updates your Slack status to a custom status/emoji that's specific to the calendar event. The custom status is controllable via a configurable whitelist (see [Custom Messages](#custom-messages)).
 
 ***
 
@@ -21,11 +14,11 @@ Changes your:
 
 ### Calendar Event Statuses
 
-When you create an Outlook event its default status is "Busy". You can set more specific statuses like "Out of Office" or "Working Elsewhere":
+When you create an Outlook event its default Outlook status is "Busy". You can change this to values like "Out of Office" or "Working Elsewhere":
 
 ![image](https://cloud.githubusercontent.com/assets/1224017/11919746/aba09fa6-a720-11e5-8d84-1d2ab0b964ce.png)
 
-CalendarToSlack uses these event statuses to control your Slack presence.
+CalendarToSlack uses these Outlook event statuses to control your Slack availability.
 
 - "Out of Office" and "Busy" events mark you *Away* in Slack.
 - "Free", "Working Elsewhere", and "Tentative" don't mark you *Away*, but will still use whitelisted [custom messages](#custom-messages).
@@ -34,17 +27,15 @@ CalendarToSlack uses these event statuses to control your Slack presence.
 
 ### Custom Statuses
 
-CalendarToSlack uses the calendar event's status (e.g. "Busy" or "Tentative") and subject (e.g. "Rob's Awesome Meeting") to set a custom status for your Slack profile. The default custom status text is `Away` for "Busy" calendar events and `OOO` for "Out of Office" events. It will also set an emoji for your status; the defaults are `:spiral_calendar_pad:` for "Busy" events and `:palm_tree:` for "Out of Office" events.
-
-<sup>**Important** - For custom message support, you need to provide the server administrator with your personal, full-access Slack API token from https://api.slack.com/web. Slack's API doesn't have a "scope" for updating profile information (i.e. your last name). This is a hacky, insecure way of doing things, but works.</sup>
+CalendarToSlack uses the calendar event status (e.g. "Busy" or "Tentative" or "Out of Office") and subject (e.g. "Rob's Awesome Meeting") to set a custom status for your Slack profile. The default custom status text is `Away` for "Busy" calendar events and `OOO` for "Out of Office" events. It will also set an emoji for your status; the defaults are `:spiral_calendar_pad:` for "Busy" events and `:palm_tree:` for "Out of Office" events.
 
 **Whitelist**
 
 You can configure a whitelist to set more specific custom statuses based on the event's subject. If the subject matches a token in the whitelist, the token from the whitelist will be used as the custom status.
 
-*Example:* If the whitelist contains the tokens `Meeting` and `Lunch`, and an event occurs with the subject "Rob's Awesome Meeting", the custom status will be `Meeting` (and not `Rob's Awesome Meeting`).
+*Example:* If the whitelist contains entries for `Meeting` and `Lunch`, and an event occurs with the subject "Rob's Awesome Meeting", the Slack status will be set to `Meeting` (and not `Rob's Awesome Meeting`).
 
-The default whitelist contains: `OOO` `Lunch` `1:1` `Working From Home>WFH` `Meeting`
+To see the default whitelist, use the `/c2s-whitelist` Slack slash command with no arguments.
 
 **Specifying Status Emoji**
 
@@ -55,14 +46,14 @@ You can also specify an emoji to be used as the status emoji for any entry in yo
 - Add a custom status emoji for your visits to another office, like `Omaha;:omaha:`.
 - Add a custom status emoji for when you work at home, like `WFH;:house:`.
 
-**Active messages**
+**Default-Active events**
 
-Custom messages are also used with "Free", "Working Elsewhere", and "Tentative" events. For these, if a token in the whitelist matches the event subject (e.g. `Lunch`), it'll be used for the custom message and your Slack presence will remain *Active* (green). For these default-*Active* calendar events, if no whitelist match is found, no custom message will be set.
+Custom messages are also used with "Free", "Working Elsewhere", and "Tentative" events. For these, if a token in the whitelist matches the event subject (e.g. `Lunch`), it'll be used for the custom message and your Slack availability will remain *Active* (green). For these default-*Active* calendar events, if no whitelist match is found, no custom message will be set.
 
 *Useful suggestions:*
 
-- Create a "Tentative" event every day called "Lunch" for `| Lunch` as a custom message. Add `Lunch` to your whitelist.
-- If working in Boston for a week, create a week-long "Working Elsewhere" event called "Boston" for an *Active* `| Boston` message. Add `Boston` to your whitelist.
+- Create a "Tentative" event every day called "Lunch" for `Lunch` as a custom message. Add `Lunch` to your whitelist.
+- If working in Boston for a week, create a week-long "Working Elsewhere" Outlook event with the subject of "Boston" for an *Active* `Boston` message. Add `Boston` to your whitelist.
 
 **Mapping**
 
