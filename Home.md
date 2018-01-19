@@ -40,7 +40,7 @@ CalendarToSlack uses the calendar event's status (e.g. "Busy" or "Tentative") an
 
 **Whitelist**
 
-You can configure a whitelist to set more specific custom statuses based on the event's subject. If the subject matches (case insensitive) a token in the whitelist, the token from the whitelist will be used as the custom status.
+You can configure a whitelist to set more specific custom statuses based on the event's subject. If the subject matches a token in the whitelist, the token from the whitelist will be used as the custom status.
 
 *Example:* If the whitelist contains the tokens `Meeting` and `Lunch`, and an event occurs with the subject "Rob's Awesome Meeting", the custom status will be `Meeting` (and not `Rob's Awesome Meeting`).
 
@@ -95,11 +95,6 @@ You can view and change your Custom Message whitelist using this command. All ac
 /c2s-whitelist set "Working From Home" "WFH" :home:
 /c2s-whitelist remove "Working From Home"
 ```
-
-**Limitations/Quirks**
-
-- Is case-sensitive, so `Lunch` and `lunch` can both be added to the whitelist independently, which may result in indeterminate behavior when selecting a token to use for your custom status.
-
 ***
 
 ### Overlapping Events
